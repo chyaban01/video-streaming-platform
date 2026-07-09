@@ -1,6 +1,54 @@
-function Login(){
-    return(
-        <h1>Login Page</h1>
-    )
+import { Link } from "react-router-dom";
+import "../styles/login.css";
+
+function Login() {
+  return (
+    <div className="login-container">
+      <div className="login-card">
+        <h1>StreamHub</h1>
+        <h2>Welcome Back </h2>
+        <p>Sign in to continue streaming.</p>
+
+        <form>
+          <div className="input-group">
+            <label>Email Address</label>
+
+            <input type="email" placeholder="Enter your email"
+            />
+          </div>
+
+          <div className="input-group">
+            <label>Password</label>
+
+            <input type="password" placeholder="Enter your password"
+            />
+          </div>
+          <div className="login-options">
+
+            <label>
+              <input type="checkbox" />
+              Remember Me
+            </label>
+
+            <a href="#">Forgot Password?</a>
+          </div>
+
+          <button className="login-btn">
+            Login
+          </button>
+
+        </form>
+        <p className="register-link">
+          Don't have an account?
+          <Link to="/register">
+            Register
+          </Link>
+        </p>
+
+      </div>
+
+    </div>
+  );
 }
+
 export default Login;
