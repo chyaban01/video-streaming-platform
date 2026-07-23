@@ -1,0 +1,8 @@
+.video-player{
+    width:100%;
+}
+
+.video-player iframe{
+    border:none;
+    border-radius:12px;
+}

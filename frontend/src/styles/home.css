@@ -1,0 +1,15 @@
+.premium-btn{
+    padding:15px 35px;
+    background:#f59e0b;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.premium-btn:hover{
+    background:#d97706;
+    transform:scale(1.05);
+}

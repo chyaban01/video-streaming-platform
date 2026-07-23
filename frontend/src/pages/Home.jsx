@@ -3,6 +3,8 @@ import Hero from "../components/Hero";
 import VideoCard from "../components/VideoCard";
 import videos from "../data/videos";
 import Footer from "../components/Footer";
+import { Link } from "react-router-dom";
+import "../styles/home.css";
 function Home() {
 
   return (
@@ -15,7 +17,7 @@ function Home() {
       <div style={{ padding: "40px" }}>
 
         <h2 style={{ marginBottom: "20px" }}>
-          🔥 Trending Videos
+           Trending Videos
         </h2>
 
         <div
@@ -34,6 +36,15 @@ function Home() {
         </div>
 
       </div>
+
+      <div style={{ textAlign: "center", margin: "30px 0" }}>
+    <Link to="/subscription">
+        <button className="premium-btn">
+             Get Premium
+        </button>
+    </Link>
+</div>
+
       <Footer/>
 
     </>

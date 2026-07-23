@@ -1,0 +1,33 @@
+.video-info-container{
+margin-top:20px;
+}
+
+.video-info-container h2{
+margin-bottom:10px;
+}
+
+.video-info-container p{
+color:#cbd5e1;
+}
+
+.buttons{
+display:flex;
+gap:15px;
+margin:20px 0;
+}
+
+.buttons button{
+padding:10px 20px;
+border:none;
+background:#2563eb;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+.description{
+margin-top:20px;
+padding:20px;
+background:#1e293b;
+border-radius:10px;
+}

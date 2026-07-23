@@ -1,0 +1,141 @@
+.subscription{
+
+    min-height:100vh;
+
+    background:#0f172a;
+
+    color:white;
+
+    text-align:center;
+
+    padding:50px 20px;
+
+}
+
+.subscription h1{
+
+    font-size:40px;
+
+    margin-bottom:10px;
+
+}
+
+.subscription p{
+
+    color:#cbd5e1;
+
+    margin-bottom:50px;
+
+}
+
+.plans{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:30px;
+
+    flex-wrap:wrap;
+
+}
+
+.plan-card{
+
+    width:320px;
+
+    background:#1e293b;
+
+    border-radius:15px;
+
+    padding:35px;
+
+    transition:.3s;
+
+}
+
+.plan-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.plan-card h2{
+
+    color:#3b82f6;
+
+    margin-bottom:20px;
+
+}
+
+.plan-card h3{
+
+    font-size:38px;
+
+    margin-bottom:25px;
+
+}
+
+.plan-card h3 span{
+
+    font-size:18px;
+
+    color:#94a3b8;
+
+}
+
+.plan-card ul{
+
+    list-style:none;
+
+    text-align:left;
+
+    margin-bottom:30px;
+
+}
+
+.plan-card li{
+
+    margin:15px 0;
+
+}
+
+.plan-card button{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#2563eb;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    transition:.3s;
+
+}
+
+.plan-card button:hover{
+
+    background:#1d4ed8;
+
+}
+
+@media(max-width:768px){
+
+.plans{
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+}
