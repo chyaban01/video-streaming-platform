@@ -9,6 +9,7 @@ import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import Subscription from "./pages/Subscription";
 import Payment from "./pages/Payment";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
 
@@ -17,7 +18,17 @@ function App() {
     <BrowserRouter>
 
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Login />} />
+        <Route
+    path="/home"
+    element={
+        <ProtectedRoute>
+            <Home />
+        </ProtectedRoute>
+    }
+/>
+<Route path="/register" element={<Register />} />
+<Route path="/home" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/upload" element={<Upload />} />

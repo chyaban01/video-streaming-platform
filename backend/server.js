@@ -1,15 +1,40 @@
-const express = require("express");
+const express=require("express");
 
-const app = express();
+const cors=require("cors");
+
+require("dotenv").config();
+
+const connectDB=require("./config/db");
+
+const authRoutes=require("./routes/authRoutes");
+
+const app=express();
+const path = require("path");
+const videoRoutes = require("./routes/videoRoutes");
+console.log("videoRoutes object:", videoRoutes);
+
+connectDB();
+
+app.use(cors());
 
 app.use(express.json());
 
-app.get("/", (req, res) => {
-    res.send("Video Streaming Platform API is Running");
+app.use("/uploads",express.static(path.join(__dirname,"uploads")));
+
+app.use("/api/auth",authRoutes);
+
+app.use("/api/videos",videoRoutes);
+
+app.get("/",(req,res)=>{
+
+res.send("Backend Running Successfully 🚀");
+
 });
 
-const PORT = 5000;
+const PORT=process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+app.listen(PORT,()=>{
+
+console.log(`Server Running on Port ${PORT}`);
+
 });
