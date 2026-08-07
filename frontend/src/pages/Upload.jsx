@@ -64,7 +64,7 @@ function Upload() {
         // Temporary userId (replace later after JWT integration)
         const user = JSON.parse(localStorage.getItem("user"));
 
-data.append("uploadedBy", user.id);
+        data.append("uploadedBy", user?.id || "Anonymous");
 
         data.append("thumbnail", formData.thumbnail);
         data.append("video", formData.video);

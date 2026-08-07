@@ -16,8 +16,9 @@ function VideoInfo({ video }) {
 
         try {
 
+            const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
             const res = await axios.put(
-                `http://localhost:5000/api/videos/${video._id}/like`
+                `${API_URL}/api/videos/${video._id}/like`
             );
 
             setLikes(res.data.likes);
