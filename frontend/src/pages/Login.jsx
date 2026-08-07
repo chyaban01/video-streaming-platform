@@ -100,14 +100,19 @@ function Login() {
                                 value={formData.password}
                                 onChange={handleChange}
                             />
-                            <button
-                                type="button"
-                                className="password-toggle-btn"
-                                onClick={() => setShowPassword(!showPassword)}
-                                aria-label={showPassword ? "Hide password" : "Show password"}
-                            >
-                                {showPassword ? <FaEyeSlash /> : <FaEye />}
-                            </button>
+                            <div className="password-toggle-wrapper">
+                                <button
+                                    type="button"
+                                    className="password-toggle-btn"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    aria-label={showPassword ? "hide password" : "show password"}
+                                >
+                                    {showPassword ? <FaEyeSlash /> : <FaEye />}
+                                </button>
+                                <span className="password-tooltip">
+                                    {showPassword ? "hide password" : "show password"}
+                                </span>
+                            </div>
                         </div>
 
                     </div>
