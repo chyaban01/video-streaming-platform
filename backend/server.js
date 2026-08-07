@@ -21,7 +21,10 @@ console.log("videoRoutes object:", videoRoutes);
 
 connectDB();
 
-app.use(cors());
+app.use(cors({
+    origin:"https://your-project.vercel.app",
+    credentials:true
+}));
 
 app.use(express.json());
 
