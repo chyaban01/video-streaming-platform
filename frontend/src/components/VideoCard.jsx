@@ -1,17 +1,25 @@
-import "../styles/videoCard.css";
+import { Link } from "react-router-dom";
 
 function VideoCard({ video }) {
-
     return (
-        <div className="video-card">
-            <img src={video.thumbnail} alt={video.title} />
-            <div className="video-info">
+        <Link to={`/watch/${video._id}`}>
+            <div
+                style={{
+                    border: "1px solid white",
+                    padding: "10px",
+                    margin: "10px",
+                    cursor: "pointer"
+                }}
+            >
+                <img
+                    src={video.thumbnail}
+                    alt={video.title}
+                    width="250"
+                />
+
                 <h3>{video.title}</h3>
-                <p>{video.creator}</p>
-                <span>{video.views}</span>
-                <span> • {video.duration}</span>
             </div>
-        </div>
+        </Link>
     );
 }
 

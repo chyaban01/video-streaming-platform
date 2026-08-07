@@ -1,105 +1,134 @@
+import { useEffect, useState } from "react";
+
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import VideoCard from "../components/VideoCard";
 import Footer from "../components/Footer";
-import videos from "../data/videos";
+
+import VIDEO_API from "../api/video";
+
 import "../styles/home.css";
 
 function Home() {
-  return (
-    <>
-      <Navbar />
 
-      <Hero />
+    const [videos, setVideos] = useState([]);
 
-      {/* Categories */}
+    useEffect(() => {
 
-      <section className="categories">
+        fetchVideos();
 
-        <h2>Browse Categories</h2>
+    }, []);
 
-        <div className="category-list">
+    const fetchVideos = async () => {
+    try {
+        const response = await VIDEO_API.get("/");
 
-          <div>💻 Technology</div>
+        console.log("API Response:", response.data);
 
-          <div>🎮 Gaming</div>
+        setVideos(response.data);
+    } catch (error) {
+        console.log("API Error:", error);
+    }
+};
 
-          <div>🎵 Music</div>
+    return (
 
-          <div>🎬 Movies</div>
+        <>
 
-          <div>⚽ Sports</div>
+            <Navbar />
 
-          <div>📚 Education</div>
+            <Hero />
 
-        </div>
+            <section className="categories">
 
-      </section>
+                <h2>Browse Categories</h2>
 
-      {/* Trending */}
+                <div className="category-list">
 
-      <section className="trending">
+                    <div>💻 Technology</div>
+                    <div>🎮 Gaming</div>
+                    <div>🎵 Music</div>
+                    <div>🎬 Movies</div>
+                    <div>⚽ Sports</div>
+                    <div>📚 Education</div>
 
-        <h2>🔥 Trending Videos</h2>
+                </div>
 
-        <div className="video-grid">
+            </section>
 
-          {videos.map((video) => (
-            <VideoCard key={video.id} video={video} />
-          ))}
+            <section className="trending">
 
-        </div>
+                <h2>🔥 Uploaded Videos</h2>
 
-      </section>
+                <div className="video-grid">
 
-      {/* Why Choose */}
+                    {videos.length > 0 ? (
 
-      <section className="features">
+                        videos.map((video) => (
 
-        <h2>Why Choose StreamHub?</h2>
+                            <VideoCard
+                                key={video._id}
+                                video={video}
+                            />
 
-        <div className="feature-grid">
+                        ))
 
-          <div className="feature-card">
-            <h3>⚡ Fast Streaming</h3>
-            <p>Watch videos instantly with smooth playback.</p>
-          </div>
+                    ) : (
 
-          <div className="feature-card">
-            <h3>☁ Cloud Uploads</h3>
-            <p>Upload and manage your videos securely.</p>
-          </div>
+                        <h3>No Videos Uploaded Yet</h3>
 
-          <div className="feature-card">
-            <h3>🎬 HD Quality</h3>
-            <p>Enjoy crystal-clear video quality.</p>
-          </div>
+                    )}
 
-          <div className="feature-card">
-            <h3>💎 Premium Plans</h3>
-            <p>Unlock exclusive features with Premium.</p>
-          </div>
+                </div>
 
-        </div>
+            </section>
 
-      </section>
+            <section className="features">
 
-      {/* CTA */}
+                <h2>Why Choose StreamHub?</h2>
 
-      <section className="cta">
+                <div className="feature-grid">
 
-        <h2>Ready to Start Streaming?</h2>
+                    <div className="feature-card">
+                        <h3>⚡ Fast Streaming</h3>
+                        <p>Watch videos instantly with smooth playback.</p>
+                    </div>
 
-        <p>Join thousands of creators and viewers on StreamHub.</p>
+                    <div className="feature-card">
+                        <h3>☁ Cloud Uploads</h3>
+                        <p>Upload and manage your videos securely.</p>
+                    </div>
 
-        <button>Get Started</button>
+                    <div className="feature-card">
+                        <h3>🎬 HD Quality</h3>
+                        <p>Enjoy crystal-clear video quality.</p>
+                    </div>
 
-      </section>
+                    <div className="feature-card">
+                        <h3>💎 Premium Plans</h3>
+                        <p>Unlock exclusive features with Premium.</p>
+                    </div>
 
-      <Footer />
+                </div>
 
-    </>
-  );
+            </section>
+
+            <section className="cta">
+
+                <h2>Ready to Start Streaming?</h2>
+
+                <p>Join thousands of creators and viewers on StreamHub.</p>
+
+                <button>Get Started</button>
+
+            </section>
+
+            <Footer />
+
+        </>
+
+    );
+
 }
 
 export default Home;

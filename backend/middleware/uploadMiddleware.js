@@ -16,7 +16,7 @@ if (!fs.existsSync(videoDir)) {
 
 const storage = multer.diskStorage({
 
-    destination: (req, file, cb) => {
+    destination: function (req, file, cb) {
 
         if (file.fieldname === "thumbnail") {
             cb(null, thumbnailDir);
@@ -26,11 +26,11 @@ const storage = multer.diskStorage({
 
     },
 
-    filename: (req, file, cb) => {
+    filename: function (req, file, cb) {
 
         cb(
             null,
-            Date.now() + path.extname(file.originalname)
+            Date.now() + "-" + Math.round(Math.random() * 1E9) + path.extname(file.originalname)
         );
 
     }
@@ -38,8 +38,5 @@ const storage = multer.diskStorage({
 });
 
 const upload = multer({ storage });
-
-console.log("Type of upload:", typeof upload);
-console.log("Has fields:", typeof upload.fields);
 
 module.exports = upload;

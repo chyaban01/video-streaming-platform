@@ -6,6 +6,12 @@ require("dotenv").config();
 
 const connectDB=require("./config/db");
 
+
+const commentRoutes = require("./routes/commentRoutes");
+
+console.log(commentRoutes);
+console.log(typeof commentRoutes);
+
 const authRoutes=require("./routes/authRoutes");
 
 const app=express();
@@ -24,6 +30,8 @@ app.use("/uploads",express.static(path.join(__dirname,"uploads")));
 app.use("/api/auth",authRoutes);
 
 app.use("/api/videos",videoRoutes);
+
+app.use("/api/comments",commentRoutes);
 
 app.get("/",(req,res)=>{
 

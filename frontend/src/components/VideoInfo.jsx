@@ -1,44 +1,76 @@
+import { useState, useEffect } from "react";
+import axios from "axios";
 import "../styles/videoInfo.css";
 
-function VideoInfo(){
+function VideoInfo({ video }) {
 
-return(
+    const [likes, setLikes] = useState(0);
 
-<div className="video-info-container">
+    useEffect(() => {
+        if (video) {
+            setLikes(video.likes);
+        }
+    }, [video]);
 
-<h2>Learn React in 30 Minutes</h2>
+    const handleLike = async () => {
 
-<p>
+        try {
 
-120K Views • Uploaded 3 days ago
+            const res = await axios.put(
+                `http://localhost:5000/api/videos/${video._id}/like`
+            );
 
-</p>
+            setLikes(res.data.likes);
 
-<div className="buttons">
+        } catch (err) {
 
-<button>👍 Like</button>
+            console.log(err);
 
-<button>🔗 Share</button>
+        }
 
-<button>❤️ Subscribe</button>
+    };
 
-</div>
+    if (!video) {
+        return <h2>Loading...</h2>;
+    }
 
-<div className="description">
+    return (
 
-<h3>Description</h3>
+        <div className="video-info-container">
 
-<p>
+            <h2>{video.title}</h2>
 
-This is a sample video description for the frontend demo.
+            <p>
+                👁 {video.views} Views • ❤️ {likes} Likes
+            </p>
 
-</p>
+            <div className="buttons">
 
-</div>
+                <button onClick={handleLike}>
+                    👍 Like
+                </button>
 
-</div>
+                <button>
+                    🔗 Share
+                </button>
 
-)
+                <button>
+                    ❤️ Subscribe
+                </button>
+
+            </div>
+
+            <div className="description">
+
+                <h3>Description</h3>
+
+                <p>{video.description}</p>
+
+            </div>
+
+        </div>
+
+    );
 
 }
 

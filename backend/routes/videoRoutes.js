@@ -1,15 +1,48 @@
 const express = require("express");
 
-console.log("✅ videoRoutes.js loaded");
-
 const router = express.Router();
 
-router.get("/", (req, res) => {
-    res.send("Video Routes Working");
-});
+const upload = require("../middleware/uploadMiddleware");
 
-router.post("/upload", (req, res) => {
-    res.send("Upload Route Working");
-});
+// Import the controller
+const controller = require("../controllers/videoController");
+
+console.log(controller);
+
+const {
+    uploadVideo,
+    getVideos,
+    getVideoById,
+    addView,
+    likeVideo
+} = controller;
+
+// Upload Video
+router.post(
+    "/upload",
+    upload.fields([
+        {
+            name: "thumbnail",
+            maxCount: 1
+        },
+        {
+            name: "video",
+            maxCount: 1
+        }
+    ]),
+    uploadVideo
+);
+
+// Get All Videos
+router.get("/", getVideos);
+
+// Get Single Video
+router.get("/:id", getVideoById);
+
+// Increase Views
+router.put("/:id/view", addView);
+
+// Like Video
+router.put("/:id/like", likeVideo);
 
 module.exports = router;
