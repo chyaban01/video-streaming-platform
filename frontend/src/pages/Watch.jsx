@@ -21,9 +21,10 @@ function Watch() {
 
             try {
 
+                const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
                 // Get video details
                 const res = await axios.get(
-                    `http://localhost:5000/api/videos/${id}`
+                    `${API_URL}/api/videos/${id}`
                 );
 
                 console.log("Watch Video:", res.data);
@@ -32,7 +33,7 @@ function Watch() {
 
                 // Increase view count
                 await axios.put(
-                    `http://localhost:5000/api/videos/${id}/view`
+                    `${API_URL}/api/videos/${id}/view`
                 );
 
             } catch (err) {

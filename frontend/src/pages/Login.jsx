@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 import API from "../api/auth";
 import "../styles/login.css";
 
@@ -7,6 +8,7 @@ function Login() {
 
     const navigate = useNavigate();
 
+    const [showPassword, setShowPassword] = useState(false);
     const [formData, setFormData] = useState({
         email: "",
         password: "",
@@ -90,13 +92,28 @@ function Login() {
 
                         <label>Password</label>
 
-                        <input
-                            type="password"
-                            name="password"
-                            placeholder="Enter your password"
-                            value={formData.password}
-                            onChange={handleChange}
-                        />
+                        <div className="password-input-container">
+                            <input
+                                type={showPassword ? "text" : "password"}
+                                name="password"
+                                placeholder="Enter your password"
+                                value={formData.password}
+                                onChange={handleChange}
+                            />
+                            <div className="password-toggle-wrapper">
+                                <button
+                                    type="button"
+                                    className="password-toggle-btn"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    aria-label={showPassword ? "hide password" : "show password"}
+                                >
+                                    {showPassword ? <FaEyeSlash /> : <FaEye />}
+                                </button>
+                                <span className="password-tooltip">
+                                    {showPassword ? "hide password" : "show password"}
+                                </span>
+                            </div>
+                        </div>
 
                     </div>
 
